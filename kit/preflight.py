@@ -56,6 +56,7 @@ so it needs a separate owner tap for each use. This command never deploys.
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -260,13 +261,11 @@ def item_query_set(cfg, ctx):
     status = cfg.get("query_set_status")
     if not status and ctx.get("lease_text"):
         text = ctx["lease_text"]
-        low = text.lower()
-        idx = low.find("query set")
-        window = text[idx:idx + 400] if idx >= 0 else text
-        if "pending" in window.lower():
-            status = "PENDING"
-        elif "approved" in window.lower():
-            status = "APPROVED"
+        m = re.search(
+            r"query set.{0,800}?status:\s*(pending|approved)",
+            text, re.IGNORECASE | re.DOTALL)
+        if m:
+            status = m.group(1).upper()
     if not status:
         return CANNOT, ("no query set status in the config and none found "
                         "in the lease file")
@@ -287,7 +286,8 @@ def item_noindex(cfg, cfg_dir):
     elif cfg.get("noindex_list"):
         text = str(cfg["noindex_list"])
     entries = [ln.strip() for ln in text.replace(",", "\n").splitlines()
-               if ln.strip() and not ln.strip().lower().startswith("signed")]
+               if ln.strip() and not ln.strip().startswith("#")
+               and not ln.strip().lower().startswith("signed")]
     if not entries:
         return FAIL, "no intentional noindex list found in the config"
     if "signed:" not in text.lower() and "signed by" not in text.lower():
