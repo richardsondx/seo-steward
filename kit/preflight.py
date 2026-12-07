@@ -285,9 +285,12 @@ def item_noindex(cfg, cfg_dir):
             text = f.read()
     elif cfg.get("noindex_list"):
         text = str(cfg["noindex_list"])
-    entries = [ln.strip() for ln in text.replace(",", "\n").splitlines()
-               if ln.strip() and not ln.strip().startswith("#")
-               and not ln.strip().lower().startswith("signed")]
+    entries = []
+    for ln in text.splitlines():
+        ln = ln.strip()
+        if not ln or ln.startswith("#") or ln.lower().startswith("signed"):
+            continue
+        entries.extend(p.strip() for p in ln.split(",") if p.strip())
     if not entries:
         return FAIL, "no intentional noindex list found in the config"
     if "signed:" not in text.lower() and "signed by" not in text.lower():
