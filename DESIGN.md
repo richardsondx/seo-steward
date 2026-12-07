@@ -1,17 +1,22 @@
-# SEO Steward: Design v1
+# Marketing Steward: Design
 
-Date: December 3, 2026
-Run: Handover Stage 1 and Stage 2, both approved by Richardson, $2 hard cap for the design run.
-Roles: Gemini 4 Neon (architecture), GPT 6.2 Astra (first principles challenger), Opus 5.5 (AI SEO strategy).
-Kit: SEO Steward kit, proven on the Fledge pilot, `kit/` in this repo.
+Updated: December 7, 2026. Version 1 was the SEO Steward design of December 3, 2026. This version widens the scope to full marketing care. The SEO sections below stay in full, as the design of the SEO channel module.
+
+Run: Handover Stage 1 and Stage 2, approved by Richardson. The Dec 7, 2026 widening also ran under Stage 1 and Stage 2, approved in advance.
+Roles for the SEO design: Gemini 4 Neon (architecture), GPT 6.2 Astra (first principles challenger), Opus 5.5 (AI SEO strategy).
+Skill: `SKILL.md` in this repo. SEO kit: `kit/` in this repo, proven on the Fledge pilot.
 
 ## Result
 
-SEO Steward is a separate contract on top of Steward and Handover, with a shared core.
+Marketing Steward is a goal-driven marketing agent that works one property at a time under a charter and a renewable lease.
 
-Steward keeps a repo inside a health range during a lease. SEO Steward keeps a site's search health inside a health range during a lease. Handover runs the single jobs inside the lease.
+The owner sets one business goal, with a number and a date. Marketing Steward turns the goal into sub-goals, picks the work order, and re-plans as new data arrives. It runs one loop on every channel: Perceive, Reason, Act, Learn.
 
-The owner grants a lease, with a Charter, for 30 or 90 days. SEO Steward never owns the site for an unlimited time.
+SEO is the first channel and the deepest. It keeps the design in the sections below: the charter and takeover audit, the health predicate, the check CLI, and the console work. Later channels join one at a time as gated modules: GA4 and analytics, content, email and CRM, social, community and PR, and paid. Each channel starts only after its data source passes a read test and the owner approves its charter lines.
+
+Authority runs in four tiers, A to D, mapped per channel in `SKILL.md`. Tier A acts inside the lease. Tier B waits in a review queue. Tier C reports and waits for an approval on that one action. Tier D stops. Sends, publishes, deploys, and spend always need an owner tap, and agent-run spend stays blocked.
+
+The owner grants a lease, with a charter, for 30 or 90 days. Marketing Steward never owns a property for an unlimited time. Handover runs the single jobs inside a lease.
 
 ## Bottleneck
 

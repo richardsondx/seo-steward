@@ -1,157 +1,192 @@
-# SEO Steward
+# Marketing Steward
 
-SEO Steward is a site caretaker: you give it a website and a goal, and it keeps that site's search health inside agreed bounds, on a renewable lease, with every fix proposed on a review branch.
+Marketing Steward is a goal-driven autonomous marketing agent. You give it one property, one business goal, a charter, and a renewable lease. It works the property toward the goal, picks its own next steps as new data arrives, and reports every Monday with before and after figures.
 
-It audits the site, works Google Search Console and Bing Webmaster Tools, fixes what the lease allows, and reports weekly. It is built on [Steward](https://github.com/richardsondx/steward), the repo caretaker, and on [Handover](https://github.com/richardsondx/handover), which runs the single jobs inside a lease.
+A property is one site, brand, or product. The Steward holds one property at a time per lease.
 
-## Say this
+SEO is its first channel and its deepest one. The SEO kit in this repo is built, tested, and proven on a live pilot. The other channels are designed modules that switch on one at a time, each after its data source passes a read test.
 
-Delegate a site:
+## The goal contract
+
+You set five lines before a lease starts:
+
+- Property: the site, brand, or product.
+- Goal: one business result, with a number and a date.
+- Audience: who the property serves.
+- Bounds: budget cap, owner time cap, topics to avoid.
+- Channels: the channels in scope for this lease.
+
+The Steward then writes the contract into the charter: your goal in your words, sub-goals it sets under the goal, a measured baseline for each sub-goal, and a review date for each one. You pick the goal, the bounds, and the channels. The Steward picks the sub-goals, the work order, and the methods. A goal change comes from you, and it starts a new contract version with fresh baselines.
+
+Example shape:
+
+- Goal: grow signups from organic search from 100 a month to 200 a month by Jun 30, 2027.
+- Sub-goal 1: raise the indexed share of pages meant to rank to 95 percent or more.
+- Sub-goal 2: raise clicks on the approved query set by 30 percent over baseline.
+- Sub-goal 3: earn a cited rate of 20 percent or more on the monthly AI question battery.
+
+## The loop
+
+Every workflow runs the same four steps: Perceive, Reason, Act, Learn.
+
+1. Perceive: read fresh data from the channel sources. Record the source, the pull time, and the data age. Data past its freshness bound marks the cycle stale, and the output says stale on line one.
+2. Reason: compare the data with the goal, the sub-goals, and the baselines. Rank the candidate work by expected gain, evidence strength, and cost. Write the plan, with a success line in numbers, before any action runs.
+3. Act: run the plan in order, inside the authority tiers below. Log each action with its time, cost, and output.
+4. Learn: compare the result with the success line. Write the outcome into the results ledger with before and after figures. Update the baseline on a clean close. Record one lesson in the property memory file.
+
+Loop control: 5 cycles per run at most. One retry per failed step, with a changed input, source, or method. A second failure on the same step goes to you in the briefing. A drop over 5 positions on a tracked query, or a traffic drop over 20 percent week on week, triggers a second read after 2 hours before any alert, so a data glitch never reads as a crisis.
+
+## Channels
+
+- SEO, first and deepest: live crawl, Google Search Console, Bing Webmaster, IndexNow, keyword data, and a monthly AI visibility battery. The kit is in `kit/`.
+- GA4 and analytics: traffic and conversion reads per landing page and channel. These reads feed the Reason step for every other channel.
+- Content: briefs, drafts, refresh plans, and prune plans, built from console queries and keyword data.
+- Email and CRM: list health, segment drafts, campaign drafts, and send reports.
+- Social: post drafts, reply drafts, and performance reads.
+- Community and PR: prospect lists, pitch drafts, and citation checks.
+- Paid: spend reads and anomaly flags. The Steward drafts campaigns and flags odd spend. It takes no spend action.
+
+Each channel needs a data source, a workflow, and a tier mapping before it runs. Workflow 001, the weekly SEO loop, runs first on every property. The queue of later workflows is in `workflows.md`.
+
+## Authority tiers
+
+Four tiers govern every action in every channel.
+
+- Tier A, auto internal: the Steward acts inside the lease and logs it. Reads, crawls, reports, alerts, and reversible technical fixes with no wording change.
+- Tier B, review queue: the Steward prepares the work and holds it for one tap from you in the Monday briefing. Drafts, template and schema changes, internal link changes. Silence means the item expires at the next briefing.
+- Tier C, notify only: the Steward reports the need and waits for your approval on that one action, that one destination, that one payload. Title and copy changes, new pages, merges, deletes, URL changes, publishes, sends, posts, outreach, deploys.
+- Tier D, hard stop: the Steward stops, records the block, and waits for a new instruction from you. Spend, budget changes, new credentials, new domains, new tool installs, cross-property data access.
+
+The charter for a property may tighten a tier. It may loosen a tier only with a dated line from you in the charter.
+
+## Hard blocks
+
+These hold in every lease, every channel, every run:
+
+- No send without your tap on that send.
+- No publish without your tap on that publish.
+- No deploy or merge to production without your tap.
+- No spend under agent control, ever.
+- No DNS change without your tap.
+- No new credential or tool install without your tap.
+- No invented facts, prices, dates, or quotes in any draft.
+- No claim of rank one on any query.
+- No claim that a change caused a gain without a before period, an after period, and data for both.
+- No gap closes on stale data.
+
+## The Monday briefing
+
+You get one briefing per property, on Monday, and it asks for at most one decision. Sections, in order:
+
+1. Goal line: the goal, the current value, the baseline value, the date of each.
+2. Before and after chart: one chart per sub-goal, baseline bar beside current bar, source and dates under the chart.
+3. Health line per active channel: the bound, the current value, pass or fail.
+4. Shipped this week: each action with its tier, cost, and output path.
+5. Movers: the biggest gains and drops, with two reads attached for a big drop.
+6. Review queue: Tier B items, one tap each, expiry noted.
+7. Notices: Tier C items, each with the exact approval ask.
+8. Blocks: Tier D items and missing access, each with the action that clears it.
+9. Next week plan: ranked work lines with expected gain and cost.
+10. Cost line: spend this week, spend this lease, the cap, and what remains.
+
+The briefing reads from the results ledger only. A number with no ledger row stays out of the briefing.
+
+## Memory rules
+
+- One memory file per property, `.memory.md`, holding your goal lines, vocabulary, style rules, approved sets, banned topics, and standing decisions.
+- The Steward reads it at the start of each cycle and adds to it only durable facts, each with a date and a source.
+- One progress changelog per property, `progress.md`, one line per meaningful change.
+- One results ledger per property, `ledger.tsv`, holding baselines, actions, and before and after results.
+- Memory stays per property. One property file never feeds another property run.
+- After each weekly cycle, the Steward may draft memory and skill edit proposals. They ship only after your review.
+
+## Cost discipline
+
+- Each lease sets a hard cost cap per weekly cycle run. The Fledge pilot value is 5 dollars per run.
+- A run stops at 150 percent of its normal cost and raises an alert.
+- Scripts do routine collection. Model calls do classification, reasoning, and drafting.
+- Pulls and research results are stored with their date and reused while the data stays inside its freshness bound.
+- Cadences stay bounded: daily pulls stay small, weekly work stays medium, monthly discovery runs carry a named record count.
+- The ledger records cost per action and per cycle. A cycle with no cost record stays open.
+
+## How to start a lease
+
+Say this:
 
 ```text
-Use SEO Steward to take care of SEO for https://example.com.
-Goal: get indexing excellent and hold it there.
-Start with Stage 1. Do not change anything on the site yet.
+Use Marketing Steward to take care of marketing for https://example.com.
+Goal: [one business result, with a number and a date].
+Start with the takeover audit. Change nothing on the property yet.
 ```
 
-Renew or pause a lease:
+Then:
+
+1. The Steward runs a takeover audit: crawl, console reads, and an analytics read where you grant access.
+2. It writes the charter from `templates/charter-lease-template.md`, with the goal contract, sub-goals, baselines, health bounds, and tier map edits.
+3. You approve the charter, the query set, and the tier map edits.
+4. The lease starts: 30 days for a pilot, 90 days for a standard term, with a renewal review before it ends.
+5. Workflow 001, the weekly SEO loop, starts first. Later channel workflows start one at a time.
+
+Pause or end a lease:
 
 ```text
-Use SEO Steward to renew the lease on example.com for 30 days, with a drift check first.
-Or: Use SEO Steward to pause the lease on example.com. Stop all watch runs. Keep the decision log.
+Use Marketing Steward to pause the lease on example.com. Stop all runs. Keep the ledger and the decision log.
+Use Marketing Steward to end the lease on example.com. Write the final report from the ledger.
 ```
 
-## How it works
+Renewal runs a drift check first: re-approve the goal, the query set, and the tier map, re-baseline each sub-goal, prune pages and campaigns the Steward added, and re-test each channel data source. A lease past its end date with no renewal pauses on its own.
 
-SEO Steward runs in two stages, then loops.
+## The SEO channel in depth
 
-**Stage 1: Charter and takeover audit.** SEO Steward crawls the site in silence: robots.txt, sitemap, canonicals, index tags, status codes, schema, page templates. It reads the consoles. It returns a baseline and a draft Charter. The Charter states what "maintained" means for this site, the health bounds, the top gaps in rank order, what it may touch, and what it may not touch. Nothing runs until you approve or edit the Charter. You also approve the money queries for the lease at this stage: the caretaker diagnoses alone, it does not pick target queries alone.
+The SEO module keeps the full caretaker design from the first version of this repo, in `DESIGN.md`:
 
-**Stage 2: Lease and standing run.** The lease runs 30 days for a pilot, 90 days after that, with a renewal review before it ends. Daily tripwires watch for emergencies. Weekly deep work and a weekly digest follow. The lease starts after you merge the first fix, or waive that step in writing.
+- Health bounds: sitemap coverage of 95 percent or more indexed, zero critical errors, crawl health at 90 percent or more returning 200, key pages indexed within 7 days, Bing parity at 90 percent or more of the Google count, canonical respect at 95 percent or more.
+- The check CLI in `kit/`: `launch`, `doctor`, `drive`, `evidence`, `cleanup`, `watch`, `rank`, and `ai-check`, plus a console client for Google Search Console, Bing Webmaster, and IndexNow. Doctor fails hard on the patterns that break indexing: a robots.txt that returns an error or an HTML page, a noindex tag on a page meant to rank, a sitemap that fails to parse, a noindex URL listed in the sitemap.
+- Separate powers: the agent that builds a fix never verifies it. The checker works from console data and a fresh crawl. The judge closes a gap only when the bound passes on live data.
+- Honest claim rules: rankings report as trends on the approved query set only. AI citation runs are samples, and direction counts over 3 or more monthly runs. Request indexing has no Google API, so that step stays a browser step.
 
-```mermaid
-flowchart LR
-    A[Owner] --> B[Stage 1: Charter<br/>takeover audit and baseline]
-    B --> C[Stage 2: Lease<br/>30 or 90 days]
-    C --> D[Weekly loop]
-    D --> D1[Watch: consoles, crawl,<br/>sitemap, index coverage]
-    D1 --> D2[Audit gap: live evidence,<br/>cause, fix cost]
-    D2 --> D3[Fix on a review branch]
-    D3 --> D4[Verify: checker uses console<br/>and crawl data, judge rules]
-    D4 --> D5[Report: weekly digest]
-    D5 --> D
-    D --> E[Lease ends]
-    E --> F[Drift check and renewal<br/>or pause]
-    F --> C
-```
-
-## What it watches
-
-- **Indexing.** Sitemap coverage in Search Console, index status of key pages, pages that drop out of the index.
-- **Crawl health.** Status codes, redirects, 404s, robots.txt, pages blocked that should rank, pages marked noindex that should rank.
-- **Sitemaps.** The sitemap parses, every listed URL returns 200 and is indexable, no listed URL is a noindex page, dates carry a real change signal.
-- **Consoles.** Google Search Console and Bing Webmaster: verification state, sitemap status, coverage errors, indexed counts, the gap between the two engines.
-- **Rankings.** Clicks, impressions, and positions on the approved query set only, reported as trends over time.
-- **AI citations.** A fixed set of questions, run monthly on ChatGPT, Perplexity, Gemini, and Claude. Each run records whether the brand is named, whether it is cited with a link, and which competitors are named instead.
-
-## Your control panel
-
-Three approval tiers, set in the Charter. They replace a settings form.
-
-- **Green: the caretaker acts alone.** Reversible technical fixes with no wording change. A broken sitemap entry, a broken redirect, a valid robots.txt restored from the approved template.
-- **Amber: one tap in the weekly digest.** Template changes, schema changes, internal link changes. Silence on an amber item means it expires. It does not apply.
-- **Red: it stops and asks first.** Title or copy changes, page merges, page deletes, URL changes, new pages, robots or canonical template changes, any spend.
-
-## What you will see weekly
+## Repo map
 
 ```text
-SEO Steward weekly digest: fledgetravel.com, lease day 14 of 30
-
-Health: sitemap coverage 96 percent indexed. Critical errors 0. Bing parity 88 percent.
-Shipped: 2 fixes merged. 3 gaps closed. 0 reverts.
-Blocked: 1 gap parked. Console API access still missing, recheck on renewal.
-Next 3: add entity schema to hub pages, fix the /food og:image, prune thin dish pages.
-One decision for you: approve the new description for /press? Reply A or B.
-Cost this week: [recorded in the ledger, per fix].
+README.md                          this file
+SKILL.md                           the Marketing Steward skill, the full operating rules
+DESIGN.md                          design record: the marketing scope, then the SEO channel in depth
+workflows.md                       workflow 001, the weekly SEO loop, and the queue of later workflows
+templates/charter-lease-template.md  copy this per property to write a charter and lease
+kit/                               the SEO channel kit: check CLI, console client, proof record
+examples/fledge-charter.md         the Fledge charter, the SEO pilot lease under Marketing Steward
+examples/fledge-lease.md           the Fledge lease, Dec 4, 2026 to Jan 3, 2027
+docs/stage1-stage2.md              the Handover build record for the Dec 7, 2026 widening
+docs/proof-fledge-checklist.md     the proof run of the skill against the Fledge state
+docs/BUILD-REPORT.md               what the Dec 7, 2026 build shipped, passed, and left blocked
 ```
-
-Each claim in a digest links to a crawl, a console read, or a commit. A digest asks for at most one decision.
-
-## Approvals and safety
-
-- **Branches only.** Fixes land on review branches. SEO Steward never merges, pushes, or deploys without your approval.
-- **Consoles are read first.** Console writes, such as a sitemap submission, are listed in the run plan with a limit and a condition, and the CLI guards every write behind an explicit confirmation flag.
-- **Stale data never reads green.** Console data older than 24 hours marks the site status stale. The judge closes no gap on stale data.
-- **Separate powers.** The agent that makes a fix never verifies it. The checker works from console data, Bing data, and a fresh crawl, data the builder did not use. The judge rules on that data, not on model agreement.
-- **Consent expires.** Approval covers one lease. Renewal re-approves the query set, re-baselines traffic, prunes pages the caretaker added, and re-checks the kit against current search behavior.
-- **Rollback.** Any lease can be paused in one instruction. Fixes made under a lease can be reverted as a set, and the decision log shows what to revert and why.
-
-## Goals you can give it
-
-- "Fix indexing on this new site until Search Console shows excellent coverage, then hold it."
-- "Hold this mature site's search health for 90 days. Tell me only when a bound breaks."
-- "Close the Bing parity gap on this site. Bing has 94 pages indexed of 3,212 in the sitemap. Find out why."
-- "Grow the striking-distance queries: the ones sitting at positions 4 to 20 in Search Console. One cluster, one page, at a time."
-- "Get this brand cited when buyers ask ChatGPT and Perplexity about [category]. Measure it monthly, named and cited counted apart."
-
-## Under the hood
-
-- **Coordinator.** Owns the Charter, the lease, the plan, and the decision log. It routes work and combines results.
-- **Gap scanner.** Compares each new snapshot against the Charter bounds and opens a ranked gap list. Each gap carries a cause, a live evidence URL, and a fix cost.
-- **Worker.** Builds one fix on one review branch, runs the check CLI, and attaches before and after proof.
-- **Independent checker.** Reruns the checks on the branch and on the live site after deploy, using console data and a fresh crawl only.
-- **Judge.** Closes a gap only when the health bound passes on live data. It cannot turn a gap into a pass.
-
-The check CLI lives in `kit/`. Its commands are `launch`, `doctor`, `drive`, `evidence`, `cleanup`, `watch`, `rank`, and `ai-check`, plus a console client for Google Search Console, Bing Webmaster, and IndexNow. Doctor fails hard on the patterns that break indexing: a robots.txt that is not a valid text file, a noindex tag on a page meant to rank, a sitemap that does not parse, a noindex URL listed in the sitemap.
-
-## Honest limits
-
-- SEO Steward cannot promise rank first on any query. Google, competitors, search intent, and location sit outside its control. A promise of first place would corrupt every other measure, so the proof claims health and trend, never position. The aim stays first place on your approved queries. The claim stays honest.
-- It cannot call SEO excellent because an audit score or an AI grade is high. Excellence is the health bounds in the Charter, measured on console data.
-- It cannot claim a change caused a traffic gain without a before period, an after period, and console data for both.
-- AI citation runs are samples, not truth. Answers change with location, login, model version, and time. Direction counts over three or more monthly runs.
-- Request indexing has no Google API. That button stays a browser step.
 
 ## Status
 
-Honest status, December 4, 2026:
+Honest status, December 7, 2026:
 
-- Design v1 is written and approved. It is in `DESIGN.md` in this repo.
-- The kit is built and proven on one real pilot: fledgetravel.com. 13 proof tests pass, and all 5 known bad cases are caught, including a live site whose robots.txt returns a 404 HTML page with a noindex tag.
-- The first pilot lease, on fledgetravel.com, started December 4, 2026, for 30 days. Its Charter is in `examples/fledge-charter.md`.
-- Console API wiring is built and tested against a mock console (32 tests pass). Live console numbers still need the owner's one-time credential setup per site.
-- No site fix has been deployed by SEO Steward yet. The first fix batch sits on a review branch, waiting for the owner.
+- Marketing Steward is v1, draft. The skill, the charter and lease template, and the workflow specs are written. The draft label lifts after workflow 001 runs one full live cycle on a property with console access granted.
+- The pilot property is fledgetravel.com, under the SEO pilot lease in `examples/`, Dec 4, 2026 to Jan 3, 2027, renewal review Dec 29, 2026.
+- The proof run against the Fledge state scores 5 pass and 7 fail. The full record is in `docs/proof-fledge-checklist.md`.
+- Passes: goal contract shape, crawl side checks (home page 200, sitemap at 3,212 URLs, 3,211 of 3,212 pages pre-checked), branch side fixes (fix batches built and verified on the production branch), authority tiers, cost caps.
+- Fails, each with its blocker: console credentials are missing in the agent environment, so console reads, rank, and the AI battery have no live data. The Fledge money query set still waits on owner approval, so ranking trend claims stay off. The built fixes sit on the production branch with zero fixes live, and the last deploys failed on a full host disk, so the live site still serves the Nov 26, 2026 build. The results ledger, the Monday briefing, and the property memory file exist in design only and start with the first live cycle.
 
 ## FAQ
 
-**Does SEO Steward replace an SEO agency?**
-It replaces the standing work: audits, console watching, technical fixes, and reporting. Strategy calls, target queries, and copy direction stay with the owner, approved once per lease.
+**Does Marketing Steward replace a marketing team?**
+It replaces the standing work: watching the data, ranking the work, drafting, fixing inside its tiers, and reporting. Goal setting, strategy calls, and every outward action stay with you.
+
+**Can it promise a ranking, a traffic number, or a revenue number?**
+It works toward the goal you set and reports measured progress against baselines. It claims health and trend from data. Outcomes that search engines, competitors, and buyers control stay reported as outcomes, with the before and after data attached.
 
 **What happens when it gets stuck?**
-It tries a second route, then a third. After three distinct routes fail on the same gap, it parks the gap with a recheck date and the reason, and moves to the next gap. A parked gap is reported as parked, never as done.
+It retries once with a changed input, source, or method. A second failure escalates to you in the briefing, with the failed source and time named. A blocked item reads as blocked, with the action that clears it.
 
-**Can it work on a site with no code access?**
-Partly. It can audit, read consoles, and report. Fixes need a repo or a CMS it may touch, named in the Charter. Without one, every fix becomes a red item for the owner.
+**Can it work on a property with no code or account access?**
+Partly. It can crawl, read public data, and report. Each channel module needs its data source to pass a read test before it runs, and fixes need a repo or a CMS named in the charter.
 
 **How do I stop it?**
-Say "pause the lease on [site]". Watch runs stop, open branches stay as they are, and the decision log stays readable. Say "end the lease" to close it with a final report.
-
-**Which sites suit it first?**
-Sites where indexing is measurable in a console and fixes ship through a repo. The weaker the data, the lower the autonomy in the Charter.
-
-## Quickstart
-
-The kit is in `kit/`. Start with its README:
-
-```text
-kit/README.md     what the kit does, console setup, and the check CLI
-kit/check.sh      launch, doctor, drive, evidence, cleanup, watch, rank, ai-check
-kit/console.py    Google Search Console, Bing Webmaster, and IndexNow client
-kit/PROOF.md      the proof tests and their results
-examples/         a real Charter from the pilot lease
-```
-
-Run `kit/check.sh doctor` against a site. If doctor passes and the consoles read fresh, the site can hold a lease. If doctor fails, the failures are your first gap list.
+Say pause the lease on the property. Runs stop, open branches and drafts stay as they are, and the ledger stays readable.
 
 ## License
 

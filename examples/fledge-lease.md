@@ -1,9 +1,10 @@
 > A real lease from the Fledge pilot lease, site facts only, no credentials.
+> This lease is the SEO pilot lease under Marketing Steward. It started as the SEO Steward pilot on Dec 4, 2026, and it now runs as the SEO channel of Marketing Steward.
 
-# SEO Steward pilot lease v01, Fledge Travel
+# Fledge pilot lease v01, SEO channel under Marketing Steward
 Site: https://fledgetravel.com
 Owner: Richardson Dackam
-Caretaker: SEO Steward
+Caretaker: Marketing Steward, SEO channel
 Predicate: pred-seo-steward-fledge-v01 (Stage 1 package v01, sections 3 and 5)
 Charter: charter-v01.md in this folder
 

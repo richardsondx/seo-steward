@@ -1,4 +1,6 @@
 # SEO Steward kit
+
+This kit is the SEO channel module of Marketing Steward. The full agent, its goal contract, its loop, and its authority tiers live in `SKILL.md` at the repo root.
 Field: SEO caretaker for one delegated site. Pilot site: fledgetravel.com.
 Status: draft until the verifier and judge reports in the run folder pass. Proof record: kit/PROOF.md.
 Path: workspace/handover-seo-caretaker-2026-12-03/kit/
