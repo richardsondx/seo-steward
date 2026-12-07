@@ -1,5 +1,5 @@
 #!/bin/bash
-# SEO Steward check CLI: launch, doctor, drive, evidence, cleanup, watch, rank, ai-check.
+# SEO Steward check CLI: launch, doctor, drive, evidence, cleanup, watch, rank, ai-check, preflight.
 # Read-only against live sites, except evidence (writes capture files into a dir you name)
 # and cleanup (removes only /tmp/seo-steward-* files this kit made).
 # Doctor FAILS HARD (exit 1, FAIL lines) on: robots.txt status not 200, HTML content
@@ -12,7 +12,7 @@ STATE_DIR="${SEO_STEWARD_STATE:-/tmp/seo-steward-state}"
 BATTERY="${SEO_STEWARD_BATTERY:-$HOME/workspace/fledge/seo-launch/ai-mention-battery.md}"
 
 usage() {
-  echo "Usage: check.sh {launch|doctor|drive|evidence [dir]|cleanup|watch|rank|ai-check} [--base URL]"
+  echo "Usage: check.sh {launch|doctor|drive|evidence [dir]|cleanup|watch|rank|ai-check|preflight} [--base URL]"
   echo "  launch    charter, lease, and access checks for the site in --base"
   echo "  doctor    full health check, fails hard on the patterns listed in the header"
   echo "  drive     print the fix and console steps for a run"
@@ -21,6 +21,8 @@ usage() {
   echo "  watch     daily tripwires: uptime, robots, sitemap, index-tag sample, count drift"
   echo "  rank      ranking report from console.py: Search Console query table plus sitemap status, needs a console credential, exit 2 with the env vars named when none is set"
   echo "  ai-check  AI mention battery, needs live engine runs, stub until wired"
+  echo "  preflight site onboarding checks before a lease starts: check.sh preflight --base URL --config FILE [--dry-run-deploy]"
+  echo "            one PASS, FAIL, WAIVED, or CANNOT-RUN line per item. Exit 0 pass or all waived, 1 hard fail, 2 cannot run"
 }
 
 # doctor BASE -> prints PASS or FAIL lines, returns 0 or 1
@@ -185,6 +187,11 @@ ai_check() {
   return 2
 }
 
+preflight() {
+  local kit; kit="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  python3 "$kit/preflight.py" --base "$BASE" "$@"
+}
+
 cleanup() {
   rm -rf "$STATE_DIR" /tmp/seo-steward-*
   echo "cleanup done: only /tmp/seo-steward-* files removed"
@@ -211,6 +218,7 @@ case "$CMD" in
   watch) watch ;;
   rank) rank ;;
   ai-check) ai_check ;;
+  preflight) preflight "$@" ;;
   --help|-h|help|"") usage ;;
   *) echo "unknown command: $CMD" >&2; usage; exit 1 ;;
 esac

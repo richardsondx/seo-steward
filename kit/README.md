@@ -23,6 +23,33 @@ Base material: Fledge indexing kit, draft, workspace/handover-fledge-indexing-20
 - `check.sh rank`: wired to console.py. With a Google credential it prints the Search Console query table (striking-distance rows at positions 4 to 20 marked) plus sitemap status. With no credential it exits 2 and names the exact env vars to set. Never prints fake rankings.
 - `check.sh ai-check`: stub, not wired to an engine runner. Exit 2. Reads the battery file, prints question count and the run steps.
 - `check.sh cleanup`: removes only /tmp/seo-steward-* files this kit made.
+- `check.sh preflight --base URL --config FILE [--dry-run-deploy]`: site onboarding checks, run before a lease starts. One line per item, each PASS, FAIL, WAIVED, or CANNOT-RUN, plus a JSON copy of each line. Exit 0 when every item passes or carries a waiver, exit 1 on any hard fail, exit 2 when the command cannot run or an item could not run. It never deploys: the dry run deploy stays behind `--dry-run-deploy` plus a separate owner tap for each use, and this command only prints that note.
+
+## Preflight, kit/preflight.py
+Preflight exists because the Fledge pilot lease started on paper trust: the consoles, the deploy host, and the host disk were never tested before the lease, and each blocker surfaced only when its step ran. Preflight tests all of them up front. The lease does not start until every item passes, or the owner signs a waiver that names each failed item.
+
+Checks, in order:
+- `gsc-credential`: a Google credential is set, and live reads return for sites and one query pull.
+- `bing-credential`: BING_WEBMASTER_API_KEY is set, and a live sites read returns.
+- `indexnow-key`: INDEXNOW_KEY is set. Its key file on the site is still a site change that needs an owner tap.
+- `deploy-target`: DNS A records read over public DNS-over-HTTPS, the live Server header, and the hosting panel app named in the config must all agree. A mismatch is a FAIL. This is the check that would have caught a charter naming the wrong host.
+- `host-disk`: measured free disk against the gate in the config, default 15G. With no host check route in the run, the item is CANNOT-RUN and names the reason. The pre-deploy disk check still runs before each deploy, because preflight reads a snapshot on a shared host.
+- `host-tokens`: the host and deploy tokens named in the config are present, and tested where a test route exists. Values are never printed.
+- `query-set`: the query set status from the config or the lease file. PENDING is a FAIL.
+- `noindex-list`: the signed intentional noindex list is on file.
+- `repo-state`: the repo is on the expected branch, the working tree is clean, and the remote answers.
+- `approval-map`: an approval map or tiers exist in the config or the lease file.
+- `reporting-pack`: ledger.tsv, .memory.md, and progress.md exist in the property folder, or preflight creates them there.
+- `baseline-capture`: with the Google live read passing, a day-zero baseline file lands in the property folder.
+- `waiver`: a waiver file with a `signed: <owner name>` line turns a FAIL on each named item into WAIVED. An unsigned waiver waives nothing.
+
+Config: JSON, or plain key=value lines. Keys and test hooks are documented at the top of kit/preflight.py. Tests: kit/tests/run-preflight-tests.sh, 21 pass, 0 fail, on the local mock.
+
+Preflight limits, stated plainly:
+- It cannot do owner actions inside consoles: a host resize purchase, token generation, or a Search Console permission grant. It reports the missing piece, a person does the grant.
+- It cannot make owner decisions: query set approval, spend, copy, the IndexNow key file.
+- It cannot guarantee disk at deploy time. Other apps share the host and caches regrow, so the pre-deploy disk check stays.
+- It cannot keep an access route alive over time, and it cannot run the AI battery engines, which need a browser session.
 
 ## Consoles, kit/console.py
 Python 3 stdlib plus the openssl CLI only. Credentials come from the environment or from kit/.env (names only in kit/.env.example). No command ever prints a credential value.
@@ -50,7 +77,7 @@ Bing auth: BING_WEBMASTER_API_KEY, sent as the apikey query param. Owner step: i
 
 IndexNow: INDEXNOW_KEY, with the key file served at https://fledgetravel.com/<key>.txt, or INDEXNOW_KEY_LOCATION set to the exact key file URL.
 
-Tests: kit/tests/run-tests.sh runs a local mock server and asserts on canned GSC and Bing data, the write guards, and the no-credential doctor. Results in kit/tests/RESULTS.md: 32 pass, 0 fail.
+Tests: kit/tests/run-tests.sh runs a local mock server and asserts on canned GSC and Bing data, the write guards, and the no-credential doctor. kit/tests/run-preflight-tests.sh covers preflight on the same mock. Results in kit/tests/RESULTS.md: 32 pass, 0 fail for the console suite, 21 pass, 0 fail for preflight.
 
 ## Known bad test set
 - Live AurenLM robots pattern: doctor --base https://aurenlm.com must fail.

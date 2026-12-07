@@ -1,5 +1,17 @@
 # Console wiring test results
-Date: Dec 3, 2026, 22:45 UTC
+
+## Preflight tests, Dec 7, 2026
+Script: kit/tests/run-preflight-tests.sh, same mock server, plus DoH and
+Hetzner token test routes on the mock.
+- 21 pass, 0 fail.
+- Covers: all-pass fixture exits 0 with baseline and reporting pack written,
+  no credentials gives FAIL on the credential items with exit 1, a PENDING
+  query set gives FAIL, a deploy target mismatch gives FAIL, a signed waiver
+  turns the FAIL to WAIVED with exit 0, a missing config exits 2, and the
+  --dry-run-deploy note prints with no deploy run.
+- The existing suite below still passes in the same run day: 32 pass, 0 fail.
+
+## Console tests, Dec 3, 2026, 22:45 UTC
 Script: kit/tests/run-tests.sh, mock at kit/tests/mock_server.py
 Rule: no real credentials used, no live API call made with fake credentials. The mock runs on localhost and console.py points at it through GSC_API_BASE and BING_API_BASE.
 

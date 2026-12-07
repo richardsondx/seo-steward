@@ -121,6 +121,8 @@ Start with the takeover audit. Change nothing on the property yet.
 
 Then:
 
+Before the lease starts, the Steward runs preflight: `kit/check.sh preflight --base URL --config FILE`. It tests the console credentials with live reads, proves the deploy target three ways (DNS, server header, hosting panel), measures host disk against a gate, checks the tokens, the query set, the signed noindex list, and the repo state, and creates the reporting pack. The lease starts only when preflight passes, or you sign a waiver naming each failed item.
+
 1. The Steward runs a takeover audit: crawl, console reads, and an analytics read where you grant access.
 2. It writes the charter from `templates/charter-lease-template.md`, with the goal contract, sub-goals, baselines, health bounds, and tier map edits.
 3. You approve the charter, the query set, and the tier map edits.

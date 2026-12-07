@@ -82,6 +82,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self._log()
         p = urlparse(self.path).path
+        if p.endswith("/dns-query"):
+            return self._send(
+                {"Answer": [{"name": "fledgetravel.com", "type": 1,
+                             "data": "203.0.113.10"}]}
+            )
+        if p.endswith("/v1/servers"):
+            return self._send({"servers": []})
         if p.endswith("/webmasters/v3/sites"):
             return self._send(
                 {"siteEntry": [
